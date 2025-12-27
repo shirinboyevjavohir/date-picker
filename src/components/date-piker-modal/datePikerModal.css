@@ -11,12 +11,28 @@
 
 .date {
   width: 188px;
-  height: 40px;
+  height: 40px !important;
+  padding: 8px 12px;
+  box-sizing: border-box;
+  border: 1px solid rgba(208, 213, 221, 1);
+  border-radius: 8px;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: rgba(16, 24, 40, 1);
 }
 
 .time {
   width: 104px;
-  height: 40px;
+  height: 40px !important;
+  padding: 8px 12px;
+  box-sizing: border-box;
+  border: 1px solid rgba(208, 213, 221, 1);
+  border-radius: 8px;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: rgba(16, 24, 40, 1);
 }
 
 .footer {
@@ -28,3 +44,5 @@
   width: 50%;
   height: 36px;
 }
+
+/* //debtAmut */
