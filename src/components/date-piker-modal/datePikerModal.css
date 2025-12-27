@@ -35,6 +35,48 @@
   color: rgba(16, 24, 40, 1);
 }
 
+.section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section_title {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  color: rgba(16, 24, 40, 1);
+}
+
+.btn {
+  background-color: none !important;
+  border: 1px solid rgba(242, 244, 247, 1) !important;
+  height: 28px !important;
+  transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+  background-color: rgba(242, 244, 247, 1) !important;
+  color: rgba(16, 24, 40, 1) !important;
+}
+
+.up_outlined {
+  transform: rotate(180deg);
+}
+
+.section_btn_container {
+  display: flex;
+  gap: 4px;
+}
+
+.calendar {
+}
+
+:where(.css-dev-only-do-not-override-1uga22k).ant-picker-calendar
+  .ant-picker-panel {
+  border-top: 0 !important;
+}
+
 .footer {
   display: flex;
   gap: 12px;

@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
-import { Button, Form } from "antd";
+import { Button, Form, Calendar } from "antd";
 import dayjs, { Dayjs } from "dayjs";
 import { IMaskInput } from "react-imask";
+import { DownOutlined } from "@ant-design/icons";
 import "./datePikerModal.css";
 
 const getMaxDay = (day: number, month: number, year: number): number => {
@@ -136,6 +137,26 @@ export const DatePikerModal = () => {
             className="time"
           />
         </header>
+        <section className="section">
+          <p className="section_title">Oktabr 2025</p>
+          <div className="section_btn_container">
+            <Button className="btn today">Bugun</Button>
+            <Button className="btn">
+              <DownOutlined className="down_outlined" />
+            </Button>
+            <Button className="btn">
+              <DownOutlined className="up_outlined" />
+            </Button>
+          </div>
+        </section>
+
+        <main>
+          <Calendar
+            fullscreen={false}
+            headerRender={() => null}
+            className="calendar"
+          />
+        </main>
 
         <footer className="footer">
           <Button className="btn btn_close">Yopish</Button>
