@@ -11,11 +11,13 @@ const App: React.FC = () => {
 
   return (
     <Popover
-      content={<DatePikerModal />}
+      placement="right"
+      content={<DatePikerModal onClose={() => setOpen(false)} />}
       trigger="click"
       open={open}
       arrow={false}
       onOpenChange={handleOpenChange}
+      className="popover"
     >
       <Button type="primary">Click me</Button>
     </Popover>
