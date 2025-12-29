@@ -5,6 +5,10 @@ import { IMaskInput } from "react-imask";
 import { DownOutlined } from "@ant-design/icons";
 import "./datePikerModal.css";
 
+type ChildProps = {
+  onClose: () => void;
+};
+
 const getMaxDay = (day: number, month: number, year: number): number => {
   if (String(year).length === 4) {
     // Kabisa yili
@@ -83,16 +87,20 @@ const normalizeTime = (value: string): string => {
   return fixed;
 };
 
-export const DatePikerModal = () => {
+export const DatePikerModal = ({ onClose }: ChildProps) => {
   const [form] = Form.useForm();
   const inputRef = useRef<HTMLInputElement | null>(null);
 
-  const [value, setValue] = useState("");
   const [valueTime, setValueTime] = useState("");
+  const [selectedDate, setSelectedDate] = useState<Dayjs>(dayjs());
 
   const handleAccept = (val: string) => {
     const normalized = normalizeDate(val);
-    setValue(normalized);
+    const parsed = dayjs(normalized, "DD.MM.YYYY", true);
+
+    if (parsed.isValid()) {
+      setSelectedDate(parsed);
+    }
   };
 
   const handleAcceptTime = (val: string) => {
@@ -100,8 +108,12 @@ export const DatePikerModal = () => {
     setValueTime(time);
   };
 
+  const onSelect = (value: Dayjs) => {
+    setSelectedDate(value);
+  };
+
   const onFinish = () => {
-    console.log("Final sana:", value, valueTime);
+    console.log("Final sana:", valueTime);
   };
 
   return (
@@ -112,7 +124,7 @@ export const DatePikerModal = () => {
             mask="00.00.0000"
             placeholder="DD.MM.YYYY"
             inputRef={inputRef}
-            value={value}
+            value={selectedDate.format("DD.MM.YYYY")}
             unmask={false}
             lazy={true}
             definitions={{
@@ -155,16 +167,20 @@ export const DatePikerModal = () => {
             fullscreen={false}
             headerRender={() => null}
             className="calendar"
+            value={selectedDate?.isValid() ? selectedDate : undefined}
+            onSelect={onSelect}
           />
         </main>
 
         <footer className="footer">
-          <Button className="btn btn_close">Yopish</Button>
+          <Button onClick={() => onClose()} className="footer_btn btn_close">
+            Yopish
+          </Button>
           <Button
             type="primary"
-            className="btn btn_select"
+            className="footer_btn btn_select"
             onClick={() => form.submit()}
-            disabled={value.length !== 10}
+            disabled={selectedDate.format("DD.MM.YYYY").length !== 10}
           >
             Tanlash
           </Button>
